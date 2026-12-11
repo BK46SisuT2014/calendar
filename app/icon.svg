@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>BK-46/Sisu YJ T2014</title>
+  <polygon points="0,0 512,0 0,512" fill="#E00038"/>
+  <polygon points="512,0 512,512 0,512" fill="#385080"/>
+  <polygon points="470,0 512,0 0,512 0,470" fill="#0878C8"/>
+  <polygon points="512,42 512,0 0,512 42,512" fill="#58B0E8"/>
+  <rect x="116" y="132" width="280" height="248" rx="28" fill="#fff"/>
+  <rect x="116" y="132" width="280" height="64" rx="28" fill="#14231c"/>
+  <rect x="116" y="168" width="280" height="28" fill="#14231c"/>
+  <rect x="170" y="108" width="24" height="56" rx="12" fill="#fff" stroke="#14231c" stroke-width="8"/>
+  <rect x="318" y="108" width="24" height="56" rx="12" fill="#fff" stroke="#14231c" stroke-width="8"/>
+  <text x="256" y="310" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="112" fill="#14231c">YJ</text>
+  <text x="256" y="356" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="40" fill="#56675e">T2014</text>
+</svg>

@@ -2,7 +2,7 @@
 
 The feed address comes from the ICS_URL environment variable and is never saved.
 """
-import json, os, re, urllib.request
+import json, os, re, shutil, urllib.request
 from datetime import datetime, date, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -110,6 +110,8 @@ def main():
     out = HERE / "site"
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
+    for f in (HERE / "app").iterdir():  # manifest, icons and service worker for the installable app
+        shutil.copy(f, out / f.name)
     print(f"Wrote {len(events)} events")
 
 
