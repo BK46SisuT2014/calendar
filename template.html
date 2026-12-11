@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BK-46/Sisu YJ T2014 tapahtumakalenteri</title>
+<style>
+:root{color-scheme:light dark}body{margin:0}
+/* Layout: one column fixture list, month headings, date block + details */
+:root{--bg:#f3f6f4;--card:#fff;--fg:#14231c;--muted:#56675e;--line:#d5dfd9;--accent:#12633f;--on:#fff;
+--treeni:#1f6b4a;--harkka:#1f609e;--peli:#4a49a8;--turnaus:#8a5410;--muu:#7d4377;--helmari:#b0286a;--tint:9%;
+--disp:"Barlow Condensed",system-ui,sans-serif;--body:"Barlow",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--card:#18221d;--fg:#e8f0eb;--muted:#9fb0a6;--line:#2b3a32;--accent:#5fd09a;--on:#0f1713;--treeni:#74cba2;--harkka:#82bdf0;--peli:#aeadf5;--turnaus:#e5b36b;--muu:#d7a0d0;--helmari:#f597c2;--tint:13%;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1713;--card:#18221d;--fg:#e8f0eb;--muted:#9fb0a6;--line:#2b3a32;--accent:#5fd09a;--on:#0f1713;--treeni:#74cba2;--harkka:#82bdf0;--peli:#aeadf5;--turnaus:#e5b36b;--muu:#d7a0d0;--helmari:#f597c2;--tint:13%;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 var(--body);padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:640px;margin:0 auto}
+h1{font:700 clamp(1.7rem,8vw,2.3rem)/1.05 var(--disp);margin:0;overflow-wrap:anywhere}
+.sub{color:var(--muted);margin:6px 0 18px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+button{font:500 .95rem var(--body);background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h2{font:600 1.35rem var(--disp);margin:24px 0 8px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;background:color-mix(in srgb,var(--c) var(--tint),var(--card));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:6px;padding:12px}
+.d{text-align:center;font-family:var(--disp);line-height:1}
+.d b{display:block;font-size:2rem;color:var(--c)}
+.d span{color:var(--muted);font-size:1rem}
+.tag{font:600 .9rem var(--disp);color:var(--c)}
+h3{margin:0;font:600 1.05rem var(--body);overflow-wrap:anywhere}
+p{margin:4px 0 0}
+.time{font-variant-numeric:tabular-nums;font-weight:600}
+.place,.note,footer,summary{color:var(--muted);font-size:.92rem}
+a{color:var(--accent)}
+li a{color:var(--c)}
+li.next{border:2px solid var(--c)}
+details{margin-top:12px}
+details ul{margin-top:8px}
+footer{margin-top:28px}
+.views{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px}
+.lang{margin-left:auto;display:flex;gap:4px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 8px}
+.mhead h2{margin:0}
+.mhead button{font-size:1.2rem;line-height:1;min-width:44px;min-height:40px}
+button:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{text-align:center;color:var(--muted);font-size:.85rem}
+.cell{min-height:62px;border:1px solid var(--line);border-radius:6px;padding:3px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:center;font:500 .9rem var(--body)}
+button.cell{border-radius:6px;padding:3px;background:var(--card);justify-content:flex-start}
+button.cell[aria-pressed="true"]{background:var(--card);color:var(--fg);border:2px solid var(--fg);padding:2px}
+.cell.today .num{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.chip{display:block;border-radius:4px;background:color-mix(in srgb,var(--c) 22%,var(--card));color:var(--c);font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums;overflow:hidden}
+.past{opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px}
+#day{margin-top:12px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+</head>
+<body>
+<main>
+<h1>BK-46/Sisu YJ T2014 tapahtumakalenteri</h1>
+<p class="sub">BK-46 / Siuntion Sisu. Seuraavat 6 kuukautta.</p>
+<div class="views" role="group" aria-label="Näkymä"><button data-v="lista">Lista</button><button data-v="ruudukko">Ruudukko</button><span class="lang" role="group" aria-label="Kieli / Språk"><button data-l="fi" lang="fi" aria-label="Suomi">FI</button><button data-l="sv" lang="sv" aria-label="Svenska">SE</button></span></div>
+<nav aria-label="Näytä"></nav>
+<div id="list"></div>
+<footer>Tiedot haettu myClubista 10.12.2026. Muutokset eivät päivity tälle sivulle automaattisesti, joten tarkista ajantasaiset tiedot myClubista.</footer>
+</main>
+<script>
+const DATA=/*DATA*/null;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const E=DATA.events;
+let lang="fi",T,L,M,W;
+try{if(localStorage.getItem("lang")==="sv")lang="sv"}catch(e){}
+const tr=(fi,sv)=>lang==="sv"?sv:fi;
+function words(){
+T={kaikki:tr("Kaikki","Alla"),treeni:tr("Treenit","Träningar"),peli:tr("Pelit","Matcher"),turnaus:tr("Turnaukset","Turneringar"),muu:tr("Muut","Övriga")};
+L={treeni:tr("Treenit","Träning"),harkka:tr("Harkkapeli","Träningsmatch"),peli:tr("Peli","Match"),helmari:"Helmariliiga",turnaus:tr("Turnaus","Turnering"),muu:tr("Muu tapahtuma","Annat evenemang")};
+M=tr("Tammikuu,Helmikuu,Maaliskuu,Huhtikuu,Toukokuu,Kesäkuu,Heinäkuu,Elokuu,Syyskuu,Lokakuu,Marraskuu,Joulukuu","Januari,Februari,Mars,April,Maj,Juni,Juli,Augusti,September,Oktober,November,December").split(",");
+W=tr("su,ma,ti,ke,to,pe,la","sön,mån,tis,ons,tors,fre,lör").split(",");
+const title="BK-46/Sisu YJ T2014 "+tr("tapahtumakalenteri","evenemangskalender");
+document.documentElement.lang=lang;document.title=title;
+document.querySelector("h1").textContent=title.replace("evenemangskalender","evenemangs­kalender");
+document.querySelector(".sub").textContent="BK-46 / Siuntion Sisu. "+tr("Seuraavat 6 kuukautta.","De kommande 6 månaderna.");
+document.querySelector("footer").textContent=tr(`Päivitetty myClubista ${DATA.updated}. Sivu päivittyy muutaman kerran päivässä. Tarkista viime hetken muutokset myClubista.`,`Uppdaterad från myClub ${DATA.updated}. Sidan uppdateras några gånger om dagen. Kontrollera ändringar i sista stund i myClub.`);
+document.querySelector('[data-v="lista"]').textContent=tr("Lista","Lista");
+document.querySelector('[data-v="ruudukko"]').textContent=tr("Ruudukko","Rutnät");
+document.querySelector("nav").innerHTML=Object.entries(T).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("")}
+const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki"}).format(new Date());
+const nextDate=(E.find(e=>e[0]>=today)||[])[0];
+function item(e){const x=new Date(e[0]+"T12:00:00Z"),[d,t,k]=e;let[,,,n,[name,addr],note,url,id,sv]=e;
+if(lang==="sv"&&sv)[n,note]=sv;
+return `<li class="${d===nextDate?"next":""}" style="--c:var(--${k})"><div class="d"><b>${x.getUTCDate()}</b><span>${W[x.getUTCDay()]}</span></div><div><span class="tag">${L[k]}${d===nextDate?(d===today?tr(" · tänään"," · i dag"):tr(" · seuraavaksi"," · härnäst")):""}</span><h3>${id?`<a href="https://siuntionsisu.myclub.fi/flow/events/${esc(id)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</h3><p class="time">${esc(t)}</p>${name?`<p class="place"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr||name)}" target="_blank" rel="noopener">${esc(name)}</a>${addr?", "+esc(addr):""}</p>`:""}<p class="note">${esc(note)}${url?` <a href="${esc(url)}" target="_blank" rel="noopener">${tr("Lisätietoja","Mer information")}</a>`:""}</p></div></li>`}
+const picked=new Set();
+const match=e=>!picked.size||picked.has(e[2]==="harkka"||e[2]==="helmari"?"peli":e[2]);
+function renderList(){const all=E.filter(e=>match(e)),up=all.filter(e=>e[0]>=today),past=all.filter(e=>e[0]<today);
+const [y,mo]=today.split("-").map(Number);
+const months=new Set(Array.from({length:7},(_,i)=>new Date(Date.UTC(y,mo-1+i,1)).toISOString().slice(0,7)));
+up.forEach(e=>months.add(e[0].slice(0,7)));
+let h="";for(const k of [...months].sort()){const ev=up.filter(e=>e[0].startsWith(k));
+h+=`<h2>${M[+k.slice(5)-1]} ${k.slice(0,4)}</h2>`+(ev.length?`<ul>${ev.map(item).join("")}</ul>`:`<p class="note">${tr("Ei vielä tapahtumia.","Inga evenemang ännu.")}</p>`)}
+if(past.length)h+=`<details><summary>${tr("Menneet tapahtumat","Tidigare evenemang")} (${past.length})</summary><ul>${past.map(item).join("")}</ul></details>`;
+document.getElementById("list").innerHTML=h}
+let view="lista",month=today.slice(0,7),day=null;
+try{if(localStorage.getItem("view")==="ruudukko")view="ruudukko"}catch(e){}
+const ym=(y,m)=>new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);
+function renderGrid(){const ev=E.filter(e=>match(e));
+const [ty,tm]=today.split("-").map(Number),[y,m]=month.split("-").map(Number);
+const first=[...E.map(e=>e[0].slice(0,7)),today.slice(0,7)].sort()[0],last=[...E.map(e=>e[0].slice(0,7)),ym(ty,tm+5)].sort().pop();
+const inMonth=ev.filter(e=>e[0].startsWith(month));
+if(!inMonth.some(e=>e[0]===day))day=(inMonth.find(e=>e[0]>=today)||inMonth[0]||[])[0]||null;
+let h=`<div class="mhead"><button data-m="${ym(y,m-2)}" aria-label="${tr("Edellinen kuukausi","Föregående månad")}" ${month<=first?"disabled":""}>‹</button><h2>${M[m-1]} ${y}</h2><button data-m="${ym(y,m)}" aria-label="${tr("Seuraava kuukausi","Nästa månad")}" ${month>=last?"disabled":""}>›</button></div><div class="grid">`;
+h+=[1,2,3,4,5,6,0].map(i=>W[i]).map(w=>`<div class="wd">${w}</div>`).join("");
+h+="<div></div>".repeat((new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7);
+for(let i=1;i<=new Date(Date.UTC(y,m,0)).getUTCDate();i++){const d=`${month}-${String(i).padStart(2,"0")}`,list=inMonth.filter(e=>e[0]===d);
+const cls=`cell${d===today?" today":""}${d<today?" past":""}`;
+h+=list.length?`<button class="${cls}" data-d="${d}" aria-pressed="${d===day}" aria-label="${i}.${m}. ${list.map(e=>L[e[2]]+" "+e[1]).join(", ")}"><span class="num">${i}</span>${list.map(e=>`<span class="chip" style="--c:var(--${e[2]})">${e[1].slice(0,5)}</span>`).join("")}</button>`:`<div class="${cls}"><span class="num">${i}</span></div>`}
+h+=`</div><div class="legend">${Object.keys(L).filter(k=>E.some(e=>e[2]===k)).map(k=>`<span style="--c:var(--${k})">${L[k]}</span>`).join("")}</div>`;
+h+=`<div id="day">${day?`<ul>${inMonth.filter(e=>e[0]===day).map(item).join("")}</ul>`:`<p class="note">${tr("Ei tapahtumia tässä kuussa.","Inga evenemang denna månad.")}</p>`}</div>`;
+document.getElementById("list").innerHTML=h}
+function render(){words();(view==="lista"?renderList:renderGrid)();
+document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==="kaikki"?!picked.size:picked.has(b.dataset.f)));
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view))}
+document.querySelector(".views").onclick=e=>{const l=e.target.dataset.l;if(l){lang=l;try{localStorage.setItem("lang",l)}catch(x){}render();return}
+const v=e.target.dataset.v;if(!v)return;view=v;try{localStorage.setItem("view",v)}catch(x){}render()};
+document.getElementById("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.m){month=b.dataset.m;day=null}else day=b.dataset.d;render()};
+document.querySelector("nav").onclick=e=>{const k=e.target.dataset.f;if(!k)return;
+if(k==="kaikki")picked.clear();else if(!picked.delete(k))picked.add(k);
+render();document.querySelector(`[data-f="${k}"]`).focus()};
+render();
+</script>
+</body>
+</html>
