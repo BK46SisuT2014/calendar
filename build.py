@@ -103,7 +103,11 @@ def main():
     events.sort(key=lambda e: (e[0], e[1]))
 
     now = datetime.now(HKI)
-    data = {"updated": f"{now.day}.{now.month}.{now.year} klo {now:%H.%M}", "events": events}
+    # Optional link to the shared training material folder (secret TREENIT_URL, never saved in the repo).
+    material = os.environ.get("TREENIT_URL", "").strip()
+    if not material.startswith("https://"):
+        material = ""
+    data = {"updated": f"{now.day}.{now.month}.{now.year} klo {now:%H.%M}", "events": events, "material": material}
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", blob)
 
