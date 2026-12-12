@@ -130,9 +130,11 @@ return `<li class="${d===nextDate?"next":""}" style="--c:var(--${k})"><div class
 let coaches=[];
 try{coaches=JSON.parse(localStorage.getItem("coaches")||"[]")}catch(e){}
 const intl=v=>{const d=String(v).replace(/\D/g,"");return d.startsWith("00")?d.slice(2):d.startsWith("0")?"358"+d.slice(1):d};
+// Players arrive 30 minutes before the training starts (player-led warm-up).
+const arrive=t=>{if(!t)return"";const m=+t.slice(0,2)*60+ +t.slice(3)-30;return m<0?t:`${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`};
 function wa(e){if(e[2]!=="treeni"||e[0]<today)return"";
-const x=new Date(e[0]+"T12:00:00Z"),day=`${W[x.getUTCDay()]} ${x.getUTCDate()}.${x.getUTCMonth()+1}.`,start=e[1].slice(0,5);
-const msg=tr(`Hei! En pääse treeneihin ${day}${start?" klo "+start:""}.`,`Hej! Jag kan inte komma på träningen ${day}${start?" kl. "+start:""}.`);
+const x=new Date(e[0]+"T12:00:00Z"),day=`${W[x.getUTCDay()]} ${x.getUTCDate()}.${x.getUTCMonth()+1}.`,start=arrive(e[1].slice(0,5));
+const msg=tr(`Hei! En pääse treeneihin ${day}${start?" klo "+start:""}. Syy: `,`Hej! Jag kan inte komma på träningen ${day}${start?" kl. "+start:""}. Orsak: `);
 const list=coaches.filter(c=>c.phone);
 if(!list.length)return `<div class="wa"><a class="add" href="#coaches">${tr("Ilmoita poissaolo WhatsAppilla: lisää valmentajien numerot","Meddela frånvaro på WhatsApp: lägg till tränarnas nummer")}</a></div>`;
 return `<div class="wa">${list.map(c=>`<a href="https://wa.me/${intl(c.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" aria-label="${esc(tr("Ilmoita poissaolo WhatsAppilla: ","Meddela frånvaro på WhatsApp: ")+(c.name||c.phone))}">WhatsApp ${esc(c.name||c.phone)}</a>`).join("")}</div>`}
