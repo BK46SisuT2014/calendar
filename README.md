@@ -7,7 +7,8 @@ A web page built from the team's myClub calendar feed, updated three times a day
 ## Setup
 1. Settings > Secrets and variables > Actions > New repository secret. Name: `ICS_URL`. Value: the myClub `.ics` link.
 2. Settings > Pages > Build and deployment > Source: **GitHub Actions**.
-3. Actions > Update calendar > Run workflow.
+3. Optional: training material. Share the OneDrive training folder (view only) and add its link as a second secret named `TREENIT_URL`. Every training then shows a "Treenimateriaali / Träningsmaterial" link.
+4. Actions > Update calendar > Run workflow.
 
 Never write the `.ics` link into a file in this repository.
 
