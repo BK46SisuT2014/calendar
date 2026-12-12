@@ -21,4 +21,4 @@ The page can be installed on a phone's home screen, where it opens like an app a
 - Android (Chrome): an "Asenna / Installera" button appears on the page, or use the browser menu > Install app.
 - iPhone (Safari): Share > Add to Home Screen. The page shows these instructions.
 
-The app files (manifest, icons, service worker) are in `app/` and are copied into `site/` by `build.py`. The icon source is `app/icon.svg`. If you change it, re-create the PNG icons at 512, 192 and 180 px.
+The app files (manifest, icons, service worker) are in `app/` and are copied into `site/` by `build.py`. The icon is a square crop of the team image (BK46SisuYJ/Kuvat). If you change it, re-create the PNG icons at 512, 192 and 180 px.
