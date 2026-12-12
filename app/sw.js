@@ -1,7 +1,7 @@
 // Lets the installed app open without a connection.
 // The page is always fetched fresh when online; the saved copy is used only offline.
-const CACHE = "t2014-v1";
-const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "icon.svg"];
+const CACHE = "t2014-v2";
+const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
