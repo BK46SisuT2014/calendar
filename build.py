@@ -111,7 +111,15 @@ def main():
     feedback = os.environ.get("FEEDBACK_URL", "").strip()
     if not feedback.startswith("https://"):
         feedback = ""
-    data = {"updated": f"{now.day}.{now.month}.{now.year} klo {now:%H.%M}", "events": events, "material": material, "feedback": feedback}
+    # Optional OneDrive embed for viewing the material inside the app (secret TREENIT_EMBED).
+    # Accepts the whole <iframe> code from OneDrive's Embed dialog, or just its src address.
+    embed = os.environ.get("TREENIT_EMBED", "").strip()
+    found = re.search(r'src="([^"]+)"', embed)
+    embed = (found[1] if found else embed).replace("&amp;", "&")
+    if not embed.startswith("https://"):
+        embed = ""
+    data = {"updated": f"{now.day}.{now.month}.{now.year} klo {now:%H.%M}", "events": events,
+            "material": material, "embed": embed, "feedback": feedback}
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", blob)
 

@@ -8,6 +8,7 @@ A web page built from the team's myClub calendar feed, updated three times a day
 1. Settings > Secrets and variables > Actions > New repository secret. Name: `ICS_URL`. Value: the myClub `.ics` link.
 2. Settings > Pages > Build and deployment > Source: **GitHub Actions**.
 3. Optional: training material. Share the OneDrive training folder (view only) and add its link as a second secret named `TREENIT_URL`. Every training then shows a "Treenimateriaali / Träningsmaterial" link.
+   To open the material inside the app, also add a secret `TREENIT_EMBED`: in OneDrive on the web, right-click the folder > Embed > Generate, and paste the whole code.
 4. Optional: feedback. Make a form (e.g. Microsoft Forms, anyone can respond) and add its link as a secret named `FEEDBACK_URL`. A feedback button then appears at the bottom of the page.
 5. Actions > Update calendar > Run workflow.
 

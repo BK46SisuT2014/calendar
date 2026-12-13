@@ -75,6 +75,13 @@ button.cell[aria-pressed="true"]{background:var(--card);color:var(--fg);border:2
 #coaches .save{margin-top:12px;background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
 .install{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin:0 0 14px}
 .feedback{margin-top:20px}.feedback a{display:inline-flex;align-items:center;min-height:40px;padding:4px 16px;border:1px solid var(--accent);border-radius:99px;text-decoration:none;font-weight:600}
+#viewer{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;background:var(--bg);color:var(--fg)}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer::backdrop{background:rgba(0,0,0,.5)}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px max(12px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
+.vbar strong{flex:1;font:600 1.2rem var(--disp)}
+.vbar a{font-size:.9rem}
+#viewer iframe{flex:1;width:100%;border:0;background:#fff}
 .install[hidden],.offline[hidden],.news[hidden]{display:none}
 .news{background:color-mix(in srgb,var(--helmari) 12%,var(--card));border:1px solid var(--helmari);border-radius:6px;padding:8px 12px;margin:0 0 14px;font-weight:600}
 .flag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;background:var(--helmari);color:var(--card);font:600 .78rem var(--body);vertical-align:1px}
@@ -99,6 +106,7 @@ button.cell[aria-pressed="true"]{background:var(--card);color:var(--fg);border:2
 <div class="row"><div><label for="c1n" class="c-name"></label><input id="c1n" autocomplete="off"></div><div><label for="c1p" class="c-phone"></label><input id="c1p" type="tel" inputmode="tel" autocomplete="off" placeholder="+358…"></div></div>
 <button class="save" type="button"></button> <span class="note" id="c-saved" role="status"></span></details>
 <p class="feedback" hidden><a target="_blank" rel="noopener"></a></p>
+<dialog id="viewer"><div class="vbar"><strong></strong><a class="vopen" target="_blank" rel="noopener"></a><button type="button" class="vclose"></button></div><iframe title="" loading="lazy" allow="fullscreen" allowfullscreen></iframe></dialog>
 <footer>Tiedot haettu myClubista 10.12.2026. Muutokset eivät päivity tälle sivulle automaattisesti, joten tarkista ajantasaiset tiedot myClubista.</footer>
 </main>
 <script>
@@ -142,7 +150,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 addEventListener("pagehide",markSeen);
 function item(e){const x=new Date(e[0]+"T12:00:00Z"),[d,t,k]=e;let[,,,n,[name,addr],note,url,id,sv]=e;
 if(lang==="sv"&&sv)[n,note]=sv;
-return `<li class="${d===nextDate?"next":""}" style="--c:var(--${k})"><div class="d"><b>${x.getUTCDate()}</b><span>${W[x.getUTCDay()]}</span></div><div><span class="tag">${L[k]}${d===nextDate?(d===today?tr(" · tänään"," · i dag"):tr(" · seuraavaksi"," · härnäst")):""}</span>${flag(e)}<h3>${id?`<a href="https://siuntionsisu.myclub.fi/flow/events/${esc(id)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</h3><p class="time">${esc(t)}</p>${name?`<p class="place"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr||name)}" target="_blank" rel="noopener">${esc(name)}</a>${addr?", "+esc(addr):""}</p>`:""}<p class="note">${esc(note)}${url?` <a href="${esc(url)}" target="_blank" rel="noopener">${(/onedrive|1drv\.ms|sharepoint\.com/i.test(url)?tr("📎 Treenimateriaali","📎 Träningsmaterial"):tr("Lisätietoja","Mer information"))}</a>`:""}</p>${k==="treeni"&&DATA.material&&!/onedrive|1drv\.ms|sharepoint\.com/i.test(url)?`<p class="note"><a href="${esc(DATA.material)}" target="_blank" rel="noopener">${tr("📎 Treenimateriaali","📎 Träningsmaterial")}</a></p>`:""}${wa(e)}</div></li>`}
+return `<li class="${d===nextDate?"next":""}" style="--c:var(--${k})"><div class="d"><b>${x.getUTCDate()}</b><span>${W[x.getUTCDay()]}</span></div><div><span class="tag">${L[k]}${d===nextDate?(d===today?tr(" · tänään"," · i dag"):tr(" · seuraavaksi"," · härnäst")):""}</span>${flag(e)}<h3>${id?`<a href="https://siuntionsisu.myclub.fi/flow/events/${esc(id)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</h3><p class="time">${esc(t)}</p>${name?`<p class="place"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr||name)}" target="_blank" rel="noopener">${esc(name)}</a>${addr?", "+esc(addr):""}</p>`:""}<p class="note">${esc(note)}${url?` <a href="${esc(url)}" target="_blank" rel="noopener">${(/onedrive|1drv\.ms|sharepoint\.com/i.test(url)?tr("📎 Treenimateriaali","📎 Träningsmaterial"):tr("Lisätietoja","Mer information"))}</a>`:""}</p>${k==="treeni"&&DATA.material&&!/onedrive|1drv\.ms|sharepoint\.com/i.test(url)?`<p class="note"><a class="mat" href="${esc(DATA.material)}" target="_blank" rel="noopener">${tr("📎 Treenimateriaali","📎 Träningsmaterial")}</a></p>`:""}${wa(e)}</div></li>`}
 // WhatsApp buttons on trainings. Coach numbers are saved only on this phone, never on the public page.
 let coaches=[];
 try{coaches=JSON.parse(localStorage.getItem("coaches")||"[]")}catch(e){}
@@ -191,6 +199,16 @@ if(b.dataset.m){month=b.dataset.m;day=null}else day=b.dataset.d;render()};
 document.querySelector("nav").onclick=e=>{const k=e.target.dataset.f;if(!k)return;
 if(k==="kaikki")picked.clear();else if(!picked.delete(k))picked.add(k);
 render();document.querySelector(`[data-f="${k}"]`).focus()};
+// Training material opens inside the app when an OneDrive embed address is set.
+const viewer=document.getElementById("viewer");
+document.addEventListener("click",e=>{const a=e.target.closest("a.mat");if(!a||!DATA.embed||!viewer.showModal)return;e.preventDefault();
+viewer.querySelector("strong").textContent=tr("Treenimateriaali","Träningsmaterial");
+const o=viewer.querySelector(".vopen");o.href=DATA.material;o.textContent=tr("Avaa OneDrivessa","Öppna i OneDrive");
+viewer.querySelector(".vclose").textContent=tr("Sulje","Stäng");
+const f=viewer.querySelector("iframe");f.title=tr("Treenimateriaali","Träningsmaterial");if(!f.src)f.src=DATA.embed;
+viewer.showModal();viewer.querySelector(".vclose").focus()});
+viewer.querySelector(".vclose").onclick=()=>viewer.close();
+
 // Coach number form
 const cbox=document.getElementById("coaches");
 [0,1].forEach(i=>{const c=coaches[i]||{};cbox.querySelector(`#c${i}n`).value=c.name||"";cbox.querySelector(`#c${i}p`).value=c.phone||""});
