@@ -107,7 +107,11 @@ def main():
     material = os.environ.get("TREENIT_URL", "").strip()
     if not material.startswith("https://"):
         material = ""
-    data = {"updated": f"{now.day}.{now.month}.{now.year} klo {now:%H.%M}", "events": events, "material": material}
+    # Optional feedback form link (secret FEEDBACK_URL), e.g. a Microsoft Forms or Google Forms link.
+    feedback = os.environ.get("FEEDBACK_URL", "").strip()
+    if not feedback.startswith("https://"):
+        feedback = ""
+    data = {"updated": f"{now.day}.{now.month}.{now.year} klo {now:%H.%M}", "events": events, "material": material, "feedback": feedback}
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     page = (HERE / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", blob)
 
