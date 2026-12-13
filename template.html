@@ -74,7 +74,9 @@ button.cell[aria-pressed="true"]{background:var(--card);color:var(--fg);border:2
 #coaches input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 #coaches .save{margin-top:12px;background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
 .install{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin:0 0 14px}
-.install[hidden],.offline[hidden]{display:none}
+.install[hidden],.offline[hidden],.news[hidden]{display:none}
+.news{background:color-mix(in srgb,var(--helmari) 12%,var(--card));border:1px solid var(--helmari);border-radius:6px;padding:8px 12px;margin:0 0 14px;font-weight:600}
+.flag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;background:var(--helmari);color:var(--card);font:600 .78rem var(--body);vertical-align:1px}
 .install p{margin:0;flex:1 1 220px}
 .install .go{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
 .offline{background:color-mix(in srgb,var(--turnaus) 14%,var(--card));border:1px solid var(--turnaus);border-radius:6px;padding:8px 12px;margin:0 0 14px}
@@ -86,6 +88,7 @@ button.cell[aria-pressed="true"]{background:var(--card);color:var(--fg);border:2
 <h1>BK-46/Sisu YJ T2014 tapahtumakalenteri</h1>
 <p class="sub">BK-46 / Siuntion Sisu. Seuraavat 6 kuukautta.</p>
 <p class="offline" role="status" hidden></p>
+<p class="news" role="status" hidden></p>
 <div class="install" hidden><p></p><button class="go" hidden></button><button class="later"></button></div>
 <div class="views" role="group" aria-label="Näkymä"><button data-v="lista">Lista</button><button data-v="ruudukko">Ruudukko</button><span class="lang" role="group" aria-label="Kieli / Språk"><button data-l="fi" lang="fi" aria-label="Suomi">FI</button><button data-l="sv" lang="sv" aria-label="Svenska">SE</button></span></div>
 <nav aria-label="Näytä"></nav>
@@ -123,9 +126,20 @@ document.querySelector("#coaches .save").textContent=tr("Tallenna","Spara");
 document.querySelector("nav").innerHTML=Object.entries(T).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("")}
 const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki"}).format(new Date());
 const nextDate=(E.find(e=>e[0]>=today)||[])[0];
+// What changed since this phone last looked: new and changed events get a flag.
+let seen=null;try{seen=JSON.parse(localStorage.getItem("seen")||"null")}catch(e){}
+const sig=e=>JSON.stringify([e[0],e[1],e[3],e[4],e[5]]);
+const change=e=>!seen||!e[7]||e[0]<today?"":!(e[7] in seen)?"new":seen[e[7]]!==sig(e)?"changed":"";
+function flag(e){const c=change(e);return c?`<span class="flag">${c==="new"?tr("Uusi","Ny"):tr("Muuttunut","Ändrad")}</span>`:""}
+function news(){const b=document.querySelector(".news"),n=E.filter(e=>change(e)==="new").length,c=E.filter(e=>change(e)==="changed").length;
+b.hidden=!(n||c);b.textContent=[n?tr(n>1?`${n} uutta tapahtumaa`:"1 uusi tapahtuma",n>1?`${n} nya evenemang`:"1 nytt evenemang"):"",c?tr(c>1?`${c} muuttunutta tapahtumaa`:"1 muuttunut tapahtuma",c>1?`${c} ändrade evenemang`:"1 ändrat evenemang"):""].filter(Boolean).join(", ")+tr(" edellisen käyntisi jälkeen."," sedan ditt förra besök.")}
+function markSeen(){const m={};E.forEach(e=>{if(e[7])m[e[7]]=sig(e)});try{localStorage.setItem("seen",JSON.stringify(m))}catch(x){}}
+if(!seen)markSeen();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")markSeen()});
+addEventListener("pagehide",markSeen);
 function item(e){const x=new Date(e[0]+"T12:00:00Z"),[d,t,k]=e;let[,,,n,[name,addr],note,url,id,sv]=e;
 if(lang==="sv"&&sv)[n,note]=sv;
-return `<li class="${d===nextDate?"next":""}" style="--c:var(--${k})"><div class="d"><b>${x.getUTCDate()}</b><span>${W[x.getUTCDay()]}</span></div><div><span class="tag">${L[k]}${d===nextDate?(d===today?tr(" · tänään"," · i dag"):tr(" · seuraavaksi"," · härnäst")):""}</span><h3>${id?`<a href="https://siuntionsisu.myclub.fi/flow/events/${esc(id)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</h3><p class="time">${esc(t)}</p>${name?`<p class="place"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr||name)}" target="_blank" rel="noopener">${esc(name)}</a>${addr?", "+esc(addr):""}</p>`:""}<p class="note">${esc(note)}${url?` <a href="${esc(url)}" target="_blank" rel="noopener">${(/onedrive|1drv\.ms|sharepoint\.com/i.test(url)?tr("📎 Treenimateriaali","📎 Träningsmaterial"):tr("Lisätietoja","Mer information"))}</a>`:""}</p>${k==="treeni"&&DATA.material&&!/onedrive|1drv\.ms|sharepoint\.com/i.test(url)?`<p class="note"><a href="${esc(DATA.material)}" target="_blank" rel="noopener">${tr("📎 Treenimateriaali","📎 Träningsmaterial")}</a></p>`:""}${wa(e)}</div></li>`}
+return `<li class="${d===nextDate?"next":""}" style="--c:var(--${k})"><div class="d"><b>${x.getUTCDate()}</b><span>${W[x.getUTCDay()]}</span></div><div><span class="tag">${L[k]}${d===nextDate?(d===today?tr(" · tänään"," · i dag"):tr(" · seuraavaksi"," · härnäst")):""}</span>${flag(e)}<h3>${id?`<a href="https://siuntionsisu.myclub.fi/flow/events/${esc(id)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</h3><p class="time">${esc(t)}</p>${name?`<p class="place"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr||name)}" target="_blank" rel="noopener">${esc(name)}</a>${addr?", "+esc(addr):""}</p>`:""}<p class="note">${esc(note)}${url?` <a href="${esc(url)}" target="_blank" rel="noopener">${(/onedrive|1drv\.ms|sharepoint\.com/i.test(url)?tr("📎 Treenimateriaali","📎 Träningsmaterial"):tr("Lisätietoja","Mer information"))}</a>`:""}</p>${k==="treeni"&&DATA.material&&!/onedrive|1drv\.ms|sharepoint\.com/i.test(url)?`<p class="note"><a href="${esc(DATA.material)}" target="_blank" rel="noopener">${tr("📎 Treenimateriaali","📎 Träningsmaterial")}</a></p>`:""}${wa(e)}</div></li>`}
 // WhatsApp buttons on trainings. Coach numbers are saved only on this phone, never on the public page.
 let coaches=[];
 try{coaches=JSON.parse(localStorage.getItem("coaches")||"[]")}catch(e){}
@@ -166,7 +180,7 @@ document.getElementById("list").innerHTML=h}
 function render(){words();(view==="lista"?renderList:renderGrid)();
 document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==="kaikki"?!picked.size:picked.has(b.dataset.f)));
 document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));installUI()}
+document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));installUI();news()}
 document.querySelector(".views").onclick=e=>{const l=e.target.dataset.l;if(l){lang=l;try{localStorage.setItem("lang",l)}catch(x){}render();return}
 const v=e.target.dataset.v;if(!v)return;view=v;try{localStorage.setItem("view",v)}catch(x){}render()};
 document.getElementById("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;
