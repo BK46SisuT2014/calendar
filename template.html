@@ -74,6 +74,7 @@ button.cell[aria-pressed="true"]{background:var(--card);color:var(--fg);border:2
 #coaches input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 #coaches .save{margin-top:12px;background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
 .install{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin:0 0 14px}
+.feedback{margin-top:20px}.feedback a{display:inline-flex;align-items:center;min-height:40px;padding:4px 16px;border:1px solid var(--accent);border-radius:99px;text-decoration:none;font-weight:600}
 .install[hidden],.offline[hidden],.news[hidden]{display:none}
 .news{background:color-mix(in srgb,var(--helmari) 12%,var(--card));border:1px solid var(--helmari);border-radius:6px;padding:8px 12px;margin:0 0 14px;font-weight:600}
 .flag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;background:var(--helmari);color:var(--card);font:600 .78rem var(--body);vertical-align:1px}
@@ -97,6 +98,7 @@ button.cell[aria-pressed="true"]{background:var(--card);color:var(--fg);border:2
 <div class="row"><div><label for="c0n" class="c-name"></label><input id="c0n" autocomplete="off"></div><div><label for="c0p" class="c-phone"></label><input id="c0p" type="tel" inputmode="tel" autocomplete="off" placeholder="+358…"></div></div>
 <div class="row"><div><label for="c1n" class="c-name"></label><input id="c1n" autocomplete="off"></div><div><label for="c1p" class="c-phone"></label><input id="c1p" type="tel" inputmode="tel" autocomplete="off" placeholder="+358…"></div></div>
 <button class="save" type="button"></button> <span class="note" id="c-saved" role="status"></span></details>
+<p class="feedback" hidden><a target="_blank" rel="noopener"></a></p>
 <footer>Tiedot haettu myClubista 10.12.2026. Muutokset eivät päivity tälle sivulle automaattisesti, joten tarkista ajantasaiset tiedot myClubista.</footer>
 </main>
 <script>
@@ -123,6 +125,7 @@ document.getElementById("c-info").textContent=tr("Tallenna valmentajien numerot,
 document.querySelectorAll(".c-name").forEach(l=>l.textContent=tr("Nimi","Namn"));
 document.querySelectorAll(".c-phone").forEach(l=>l.textContent=tr("Puhelinnumero","Telefonnummer"));
 document.querySelector("#coaches .save").textContent=tr("Tallenna","Spara");
+{const f=document.querySelector(".feedback");f.hidden=!DATA.feedback;if(DATA.feedback){const a=f.querySelector("a");a.href=DATA.feedback;a.textContent=tr("💬 Palaute ja toiveet","💬 Respons och önskemål")}}
 document.querySelector("nav").innerHTML=Object.entries(T).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join("")}
 const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki"}).format(new Date());
 const nextDate=(E.find(e=>e[0]>=today)||[])[0];
