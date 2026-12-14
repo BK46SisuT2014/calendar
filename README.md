@@ -2,7 +2,7 @@
 
 BK-46/Sisu YJ T2014 event calendar for myClub events.
 
-A web page built from the team's myClub calendar feed, updated three times a day by GitHub Actions.
+A web page built from the team's myClub calendar feed, updated about once an hour during the day by GitHub Actions.
 
 ## Setup
 1. Settings > Secrets and variables > Actions > New repository secret. Name: `ICS_URL`. Value: the myClub `.ics` link.
