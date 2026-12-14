@@ -2,7 +2,9 @@ name: Update calendar
 
 on:
   schedule:
-    - cron: "17 3,9,15 * * *"   # UTC. In Finnish winter time 05:17, 11:17, 17:17
+    # Every hour 04:07-20:07 UTC (Finnish time 06:07-22:07 in winter, 07:07-23:07 in summer).
+    # GitHub often starts scheduled runs late or skips some, so frequent runs keep the page fresh.
+    - cron: "7 4-20 * * *"
   workflow_dispatch:             # "Run workflow" button
   push:
     branches: [main]

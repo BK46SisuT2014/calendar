@@ -4,7 +4,7 @@ Public event calendar for the BK-46/Siuntion Sisu T13 YJ girls' team (born 2014)
 
 ## How it works
 - `build.py` downloads the team's myClub `.ics` feed (address in the `ICS_URL` secret), turns events into JSON and inserts them into `template.html` at `/*DATA*/null`. The result is `site/index.html`.
-- `.github/workflows/update.yml` runs the build three times a day, on every push to `main` and on demand, then deploys to GitHub Pages.
+- `.github/workflows/update.yml` runs the build hourly during the day, on every push to `main` and on demand, then deploys to GitHub Pages.
 - `translations.json` holds Swedish versions of event titles and descriptions, keyed by the myClub event id. A Swedish text is shown only while the Finnish original is unchanged, so a stale translation is never shown.
 - Event types (`kind()` in build.py): treeni, harkka, peli, turnaus, helmari, muu. Each type has a colour in `template.html`.
 - Standard library only: no dependencies, no build tools.
