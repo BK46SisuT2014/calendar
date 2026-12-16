@@ -2,7 +2,7 @@
 
 The feed address comes from the ICS_URL environment variable and is never saved.
 """
-import json, os, re, shutil, urllib.request
+import html, json, os, re, shutil, urllib.request
 from datetime import datetime, date, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -83,6 +83,22 @@ def convert(raw, translations):
         extra.append([link_kind, url])
     # Drop the links, and a short label ending in ":" right before a link ("Videot: https://...").
     note = re.sub(r"(?:[\w\-äöåÄÖÅ]+(?: [\w\-äöåÄÖÅ]+)?:\s*)?https?://\S+", "", description)
+
+    # myClub can send links as clickable text: the plain description then has only the text,
+    # and the address is in the HTML version (X-ALT-DESC). Use the link text as the label.
+    alt = unescape(raw.get("X-ALT-DESC", ""))
+    for url, text in re.findall(r"<a\b[^>]*?href=[\"']?(https?://[^\"'\s>]+)[^>]*>(.*?)</a>", alt, re.I | re.S):
+        url = html.unescape(url)
+        label = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
+        if "myclub.fi" in url or any(l[1] == url for l in extra):
+            continue
+        if re.search(r"onedrive|1drv\.ms|sharepoint\.com", url, re.I):
+            link_kind = "video" if re.search(r"vide", label, re.I) else "material"
+        else:
+            link_kind = "info"
+        if label and label != url:
+            note = note.replace(label, " ")
+        extra.append([link_kind, url, scrub(label) if label != url else ""])
     note = scrub(" ".join(note.split()))
 
     place = unescape(raw.get("LOCATION", ""))
@@ -110,7 +126,16 @@ def main():
         raise SystemExit("The feed did not return a calendar. The old page is kept.")
 
     translations = json.loads((HERE / "translations.json").read_text(encoding="utf-8"))
-    events = [convert(e, translations) for e in parse(text) if e.get("STATUS") != "CANCELLED"]
+    raw_events = parse(text)
+    # Which fields the feed has, and how many carry links (no content is printed: the log is public).
+    fields = {}
+    for e in raw_events:
+        for k, v in e.items():
+            n = fields.setdefault(k, [0, 0])
+            n[0] += 1
+            n[1] += "http" in v
+    print("Feed fields (events, with links):", ", ".join(f"{k} {a}/{b}" for k, (a, b) in sorted(fields.items())))
+    events = [convert(e, translations) for e in raw_events if e.get("STATUS") != "CANCELLED"]
     events.sort(key=lambda e: (e[0], e[1]))
 
     now = datetime.now(HKI)

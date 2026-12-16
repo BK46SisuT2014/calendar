@@ -143,9 +143,9 @@ addEventListener("pagehide",markSeen);
 // Links from the myClub description: [kind, url] with kind video, material or info.
 function links(list){list=Array.isArray(list)?list:list?[["info",list]]:[];
 const a=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-const info=list.filter(l=>l[0]==="info").map(l=>" "+a(l[1],tr("Lisätietoja","Mer information"))).join("");
+const info=list.filter(l=>l[0]==="info").map(l=>" "+a(l[1],l[2]?esc(l[2]):tr("Lisätietoja","Mer information"))).join("");
 const m=list.filter(l=>l[0]!=="info");
-const mat=m.length?`<p class="note mats">${m.map(l=>a(l[1],l[0]==="video"?tr("🎬 Videot","🎬 Videor"):tr("📎 Päivän treenimateriaali","📎 Dagens träningsmaterial"))).join(" · ")}</p>`:"";
+const mat=m.length?`<p class="note mats">${m.map(l=>a(l[1],l[2]?(l[0]==="video"?"🎬 ":"📎 ")+esc(l[2]):l[0]==="video"?tr("🎬 Videot","🎬 Videor"):tr("📎 Päivän treenimateriaali","📎 Dagens träningsmaterial"))).join("<br>")}</p>`:"";
 return {info,mat}}
 function item(e){const x=new Date(e[0]+"T12:00:00Z"),[d,t,k]=e;let[,,,n,[name,addr],note,url,id,sv]=e;
 if(lang==="sv"&&sv)[n,note]=sv;
