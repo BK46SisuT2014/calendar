@@ -81,9 +81,14 @@ def convert(raw, translations):
         for m in re.finditer(r"https?://[^\s<>\"]+", line):
             before, url = line[pos:m.start()], m.group()
             pos = m.end()
-            label = before.strip().rstrip(":").strip()
+            # The label is the text after the last sentence end: myClub may put the line
+            # before it on the same line ("Ilmoittaudu klo 9:00 mennessä! Videot: https://...").
+            parts = re.split(r"(?<=[.!?])\s+", before.strip())
+            last = parts.pop()
+            label = last.rstrip(":").strip()
+            out += parts
             if "myclub.fi" in url or not url.startswith("https://") or len(label) > 60:
-                out.append(before)
+                out.append(last)
                 label = ""
             if "myclub.fi" in url or not url.startswith("https://") or any(l[1] == url for l in extra):
                 continue
