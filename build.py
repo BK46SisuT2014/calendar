@@ -70,9 +70,20 @@ def convert(raw, translations):
     name = scrub(summary.split(": ", 1)[-1].strip())  # drop the team name prefix
 
     description = unescape(raw.get("DESCRIPTION", ""))
-    links = re.findall(r"https://[^\s<>\"]+", description)
-    extra = next((u for u in links if "myclub.fi" not in u), "")
-    note = scrub(" ".join(re.sub(r"https?://\S+", "", description).split()))
+    # Links in the description: OneDrive links become material buttons ("video" when the
+    # text just before the link mentions videos), other links a "more info" link.
+    extra = []
+    for before, url in re.findall(r"([^\n]{0,40}?)(https://[^\s<>\"]+)", description):
+        if "myclub.fi" in url or any(u == url for _, u in extra):
+            continue
+        if re.search(r"onedrive|1drv\.ms|sharepoint\.com", url, re.I):
+            link_kind = "video" if re.search(r"vide", before, re.I) else "material"
+        else:
+            link_kind = "info"
+        extra.append([link_kind, url])
+    # Drop the links, and a short label ending in ":" right before a link ("Videot: https://...").
+    note = re.sub(r"(?:[\w\-äöåÄÖÅ]+(?: [\w\-äöåÄÖÅ]+)?:\s*)?https?://\S+", "", description)
+    note = scrub(" ".join(note.split()))
 
     place = unescape(raw.get("LOCATION", ""))
     venue, _, address = place.partition(", ")
