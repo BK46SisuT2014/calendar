@@ -72,17 +72,29 @@ def convert(raw, translations):
     description = unescape(raw.get("DESCRIPTION", ""))
     # Links in the description: OneDrive links become material buttons ("video" when the
     # text just before the link mentions videos), other links a "more info" link.
+    # Short text before a link on the same line ("Videot: https://...") is the button's
+    # label and is removed from the note.
     extra = []
-    for before, url in re.findall(r"([^\n]{0,40}?)(https://[^\s<>\"]+)", description):
-        if "myclub.fi" in url or any(u == url for _, u in extra):
-            continue
-        if re.search(r"onedrive|1drv\.ms|sharepoint\.com", url, re.I):
-            link_kind = "video" if re.search(r"vide", before, re.I) else "material"
-        else:
-            link_kind = "info"
-        extra.append([link_kind, url])
-    # Drop the links, and a short label ending in ":" right before a link ("Videot: https://...").
-    note = re.sub(r"(?:[\w\-äöåÄÖÅ]+(?: [\w\-äöåÄÖÅ]+)?:\s*)?https?://\S+", "", description)
+    kept = []
+    for line in description.split("\n"):
+        pos, out = 0, []
+        for m in re.finditer(r"https?://[^\s<>\"]+", line):
+            before, url = line[pos:m.start()], m.group()
+            pos = m.end()
+            label = before.strip().rstrip(":").strip()
+            if "myclub.fi" in url or not url.startswith("https://") or len(label) > 60:
+                out.append(before)
+                label = ""
+            if "myclub.fi" in url or not url.startswith("https://") or any(l[1] == url for l in extra):
+                continue
+            if re.search(r"onedrive|1drv\.ms|sharepoint\.com", url, re.I):
+                link_kind = "video" if re.search(r"vide", label or before, re.I) else "material"
+            else:
+                link_kind = "info"
+            extra.append([link_kind, url, scrub(label)])
+        out.append(line[pos:])
+        kept.append(" ".join(out))
+    note = "\n".join(kept)
 
     # myClub can send links as clickable text: the plain description then has only the text,
     # and the address is in the HTML version (X-ALT-DESC). Use the link text as the label.
